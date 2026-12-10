@@ -35,7 +35,6 @@ cd ~/MagicMirror/modules
 git clone https://github.com/MMRIZE/MMM-GoogleTTS
 cd MMM-GoogleTTS
 npm install
-./node_modules/.bin/electron-rebuild
 cp api_count.json.temp api_count.json
 ```
 
