@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "credentialPath": {
+      "type": "string",
+      "default": "credentials.json",
+      "description": "Path to the Google Cloud service-account credentials file"
+    },
+    "welcome": {
+      "description": "Welcome text, array of texts, callback function, or null to disable it",
+      "default": ["May the force be with you", "Live long and prosper"]
+    },
+    "dailyCharLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 129000,
+      "description": "Maximum synthesized characters per day"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": ["text", "ssml"],
+      "default": "text",
+      "description": "Input type sent to Google Text-to-Speech"
+    },
+    "voiceName": {
+      "type": "string",
+      "default": "en-US-Standard-C",
+      "description": "Specific Google TTS voice name"
+    },
+    "languageCode": {
+      "type": "string",
+      "default": "en-US",
+      "description": "Google TTS language code"
+    },
+    "ssmlGender": {
+      "type": "string",
+      "enum": ["MALE", "FEMALE", "NEUTRAL", "SSML_VOICE_GENDER_UNSPECIFIED"],
+      "default": "FEMALE",
+      "description": "Google TTS voice gender"
+    },
+    "playCommand": {
+      "type": "string",
+      "default": "aplay %OUTPUTFILE%",
+      "description": "Audio player command; %OUTPUTFILE% is replaced by the generated file"
+    },
+    "audioEncoding": {
+      "type": "string",
+      "enum": ["LINEAR16", "MP3"],
+      "default": "LINEAR16",
+      "description": "Generated audio encoding"
+    },
+    "notificationTrigger": {
+      "type": "object",
+      "default": {
+        "TEST_TTS": "Test TTS notification is coming"
+      },
+      "additionalProperties": {
+        "description": "Text or JavaScript callback(payload, sender)"
+      },
+      "description": "Notifications that trigger speech and their text or callback"
+    },
+    "notifications": {
+      "type": "object",
+      "default": {
+        "TTS_SAY": "TTS_SAY",
+        "TTS_SAY_STARTING": "TTS_SAY_STARTING",
+        "TTS_SAY_ENDING": "TTS_SAY_ENDING",
+        "TTS_SAY_ERROR": "TTS_SAY_ERROR"
+      },
+      "properties": {
+        "TTS_SAY": { "type": "string", "default": "TTS_SAY" },
+        "TTS_SAY_STARTING": { "type": "string", "default": "TTS_SAY_STARTING" },
+        "TTS_SAY_ENDING": { "type": "string", "default": "TTS_SAY_ENDING" },
+        "TTS_SAY_ERROR": { "type": "string", "default": "TTS_SAY_ERROR" }
+      },
+      "description": "Notification names emitted and used by the TTS module"
+    }
+  }
+}
